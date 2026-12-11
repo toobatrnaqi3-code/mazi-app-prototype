@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mazi app prototype</title>
+<meta name="claude:search" content="A clickable concept prototype of a mobile ordering app for a nostalgic Karachi café, made for a university e-business assignment. Visitors browse a menu, order ahead, choose a Pakistani payment method, collect loyalty points and switch on a screen-free mode. Warm brown, cream and teal app screens inside a phone frame.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, nostalgic, a shipped consumer app
+   IDEA: an old Karachi café ticket book turned into an app
+   PICTURE: the phone itself, working, centre stage
+   COLOUR and TYPE: walnut brown, cream paper, teal accent, rust for prices; DM Serif Display + Poppins
+   LAYOUT: phone frame on desktop with notes beside it; full screen on mobile */
+:root{color-scheme:light dark;--bg:light-dark(#efe6d8,#1d1412);--ink:light-dark(#2b1b18,#f5efe6);--br:#4b2e2a;--cr:#f5efe6;--te:#2a9d8f;--lt:#d4edea;--ru:#b5543c;--sa:#e9dccb;--gr:#8a7d74}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;border:0}
+button:focus-visible{outline:3px solid var(--te);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{display:flex;gap:48px;justify-content:center;align-items:center;min-height:100vh;padding:32px 16px}
+.notes{max-width:330px}
+.notes h1{font:400 40px/1.05 'DM Serif Display',serif;margin:0 0 12px}
+.notes p{margin:0 0 12px;color:light-dark(#5a4740,#cbbfb3)}
+.notes ol{padding-left:18px;margin:0 0 14px}
+.notes li{margin-bottom:6px}
+.tag{font-size:13px;color:var(--gr);border-top:1px solid light-dark(#d8cbb8,#3a2b27);padding-top:10px}
+.phone{width:390px;height:800px;border-radius:44px;background:#120c0b;padding:12px;box-shadow:0 30px 60px -20px rgba(43,27,24,.55);flex:none}
+.scr{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:var(--cr);color:#2b1b18;display:flex;flex-direction:column}
+@media(max-width:820px){.notes{display:none}.wrap{padding:0;min-height:auto}.phone{width:100%;height:100dvh;border-radius:0;padding:0;box-shadow:none}.scr{border-radius:0}}
+.banner{background:var(--br);color:var(--sa);font-size:11px;text-align:center;padding:6px 10px}
+.view{flex:1;overflow-y:auto;padding:0 18px 18px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 0 10px}
+.logo{font:400 28px/1 'DM Serif Display',serif;color:var(--br)}
+.logo small{display:block;font:500 11px Poppins;color:var(--gr);letter-spacing:.02em}
+.pts{background:var(--lt);color:#1d6e64;border-radius:20px;padding:6px 12px;font-weight:600;font-size:13px;white-space:nowrap}
+h2{font:400 26px/1.1 'DM Serif Display',serif;margin:14px 0 8px;color:var(--br)}
+h3{font-size:15px;margin:16px 0 8px;color:var(--br)}
+.muted{color:var(--gr);font-size:13px}
+.nav{display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid var(--sa)}
+.nav button{background:none;padding:8px 0 10px;font-size:11px;color:var(--gr);display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px}
+.nav button svg{width:22px;height:22px}
+.nav button.on{color:var(--te);font-weight:600}
+.nav .cnt{position:absolute;margin:-4px 0 0 18px;background:var(--ru);color:#fff;border-radius:9px;font-size:10px;padding:0 5px}
+</style>
+<div class="wrap">
+  <div class="notes">
+    <h1>Mazi app, a working prototype</h1>
+    <p>This is the hybrid e-business from our proposal, made clickable. Try it on the phone:</p>
+    <ol>
+      <li>Add items and <b>order ahead</b> for pickup or delivery.</li>
+      <li>Pay with <b>JazzCash, Easypaisa, Raast</b> or a card.</li>
+      <li>When your order is placed, try <b>Switch Off mode</b>.</li>
+      <li>See your <b>Maazi Rewards</b> tier, and the <b>boxes and catering</b> streams.</li>
+    </ol>
+    <p class="tag">Concept prototype for a university e-business assignment. Not affiliated with Mazi Café. Menu, prices and points are sample data; no real orders or payments are made.</p>
+  </div>
+  <div class="phone"><div class="scr">
+    <div class="banner">Student concept prototype · sample data · no real payments</div>
+    <div class="view" id="view"></div>
+    <nav class="nav" id="nav"></nav>
+  </div></div>
+</div>
+
+<style>
+.hero{border-radius:22px;background:linear-gradient(160deg,#5d3a34,#3a221f);color:var(--cr);padding:18px;position:relative;overflow:hidden;margin-top:4px}
+.hero h2{color:var(--cr);margin:0 0 6px;font-size:28px}
+.hero p{margin:0 0 14px;color:#e9dccb;font-size:13px;max-width:210px}
+.hero svg{position:absolute;right:-6px;bottom:-8px;width:140px;height:140px}
+.btn{background:var(--te);color:#fff;border-radius:14px;padding:12px 16px;font-weight:600;min-height:44px}
+.btn.ghost{background:#fff;color:var(--br);border:1.5px solid var(--sa)}
+.btn.w{width:100%}
+.mode{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.mode button{background:#fff;border:1.5px solid var(--sa);border-radius:14px;padding:10px 4px;font-size:12px;color:var(--br);min-height:44px}
+.mode button.on{border-color:var(--te);background:var(--lt);font-weight:600}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0 2px;scrollbar-width:none}
+.cats button{flex:none;background:#fff;border:1.5px solid var(--sa);border-radius:20px;padding:6px 14px;font-size:13px;color:var(--br);min-height:36px}
+.cats button.on{background:var(--br);color:var(--cr);border-color:var(--br)}
+.item{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:10px;margin-top:10px}
+.ico{width:52px;height:52px;border-radius:14px;background:var(--sa);display:grid;place-items:center;flex:none}
+.ico svg{width:32px;height:32px}
+.item .t{flex:1}
+.item b{display:block;font-size:14px}
+.price{color:var(--ru);font-weight:600;font-size:13px;white-space:nowrap}
+.add{width:36px;height:36px;border-radius:12px;background:var(--te);color:#fff;font-size:20px;line-height:1}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:32px;height:32px;border-radius:10px;background:var(--sa);color:var(--br);font-size:18px}
+.bar{position:sticky;bottom:0;margin-top:14px;background:var(--br);color:var(--cr);border-radius:16px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+.bar .btn{padding:10px 14px}
+.card{background:#fff;border-radius:16px;padding:14px;margin-top:10px}
+.row{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:3px 0}
+.row.tot{font-weight:700;border-top:1px dashed var(--sa);margin-top:6px;padding-top:8px}
+.pay{display:flex;align-items:center;gap:12px;width:100%;background:#fff;border:1.5px solid var(--sa);border-radius:14px;padding:12px;margin-top:8px;text-align:left;color:#2b1b18;min-height:56px}
+.pay.on{border-color:var(--te);background:var(--lt)}
+.pay i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-weight:700;color:#fff;font-size:12px;flex:none}
+.pay span{flex:1}.pay small{display:block;color:var(--gr);font-size:12px}
+</style>
+
+<style>
+.ready{text-align:center;padding-top:10px}
+.ring{width:150px;height:150px;margin:8px auto 4px}
+.ring circle{fill:none;stroke-width:10}
+.ticket{background:#fff;border-radius:16px;padding:14px;margin:12px 0;border:1.5px dashed var(--sa)}
+.ticket b{font:400 30px 'DM Serif Display',serif;color:var(--br)}
+.off{position:absolute;inset:0;background:#1b120f;color:var(--cr);display:none;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px;z-index:5}
+.off.show{display:flex;animation:fade .6s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.off h2{color:var(--cr);font-size:32px;margin:12px 0 8px}
+.off p{color:#cbbfb3;max-width:270px;margin:0 0 18px}
+.off .lamp{width:120px;height:120px}
+.off .note{font-size:12px;color:#8a7d74;margin-top:14px}
+.tier{border-radius:20px;background:linear-gradient(150deg,var(--te),#1d6e64);color:#fff;padding:18px}
+.tier h2{color:#fff;margin:2px 0 4px}
+.track{height:10px;background:rgba(255,255,255,.3);border-radius:6px;margin:12px 0 6px;overflow:hidden}
+.track div{height:100%;background:#fff;border-radius:6px;transition:width .6s}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.tiers div{background:#fff;border-radius:14px;padding:10px 6px;text-align:center;font-size:12px;color:var(--gr)}
+.tiers div.on{outline:2px solid var(--te);color:var(--br);font-weight:600}
+.perk{display:flex;gap:10px;align-items:flex-start;font-size:13px;padding:6px 0}
+.perk b{color:var(--te)}
+.ref{display:flex;justify-content:space-between;align-items:center;background:var(--sa);border-radius:14px;padding:12px;margin-top:10px;font-size:13px}
+.ref code{font-weight:700;color:var(--br);font-size:15px}
+.box{display:grid;grid-template-columns:64px 1fr;gap:12px;background:#fff;border-radius:16px;padding:12px;margin-top:10px;align-items:center}
+.box .ico{width:64px;height:64px}
+.box b{display:block}
+.form label{display:block;font-size:13px;color:var(--br);margin:10px 0 4px}
+.form input,.form select{width:100%;font:16px Poppins;padding:10px 12px;border:1.5px solid var(--sa);border-radius:12px;background:#fff;color:#2b1b18;min-height:44px}
+.toast{position:absolute;left:50%;bottom:84px;transform:translateX(-50%);background:var(--br);color:var(--cr);padding:10px 16px;border-radius:12px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:6;width:max-content;max-width:90%}
+.toast.show{opacity:1}
+</style>
+<div class="off" id="off">
+  <svg class="lamp" viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="#2a1d19"/><path d="M38 44h44l-8 22H46z" fill="#b5543c"/><rect x="57" y="66" width="6" height="26" fill="#8a7d74"/><rect x="44" y="90" width="32" height="6" rx="3" fill="#8a7d74"/><circle cx="60" cy="70" r="26" fill="#f5c26b" opacity=".18"/></svg>
+  <h2>Switch off.</h2>
+  <p id="offTxt">Your order is in good hands. Put your phone away, talk to the people at your table, pick up a book. We will call your name.</p>
+  <button class="btn" id="offBtn">I'm back</button>
+  <div class="note">The only café app that asks you to stop using it.</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const ic={
+ cup:'<svg viewBox="0 0 32 32"><path d="M6 11h16v9a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z" fill="#4b2e2a"/><path d="M22 13h2a3 3 0 0 1 0 6h-2" stroke="#4b2e2a" stroke-width="2" fill="none"/><path d="M11 4c-1 2 1 3 0 5M16 4c-1 2 1 3 0 5" stroke="#2a9d8f" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>',
+ chai:'<svg viewBox="0 0 32 32"><path d="M8 10h14l-2 16H10z" fill="#b5543c"/><rect x="7" y="9" width="16" height="3" rx="1.5" fill="#4b2e2a"/><path d="M12 3c-1 2 1 3 0 5M17 3c-1 2 1 3 0 5" stroke="#8a7d74" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>',
+ ice:'<svg viewBox="0 0 32 32"><path d="M8 8h16l-2 19H10z" fill="#d4edea" stroke="#2a9d8f" stroke-width="1.5"/><rect x="11" y="12" width="5" height="5" rx="1" fill="#fff"/><rect x="15" y="17" width="5" height="5" rx="1" fill="#fff"/><path d="M18 8l3-5" stroke="#4b2e2a" stroke-width="2"/></svg>',
+ bun:'<svg viewBox="0 0 32 32"><path d="M5 15a11 7 0 0 1 22 0z" fill="#c98a4b"/><rect x="5" y="16" width="22" height="3" rx="1.5" fill="#4b2e2a"/><rect x="6" y="19" width="20" height="2" fill="#2a9d8f"/><path d="M5 22h22a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z" fill="#c98a4b"/></svg>',
+ cake:'<svg viewBox="0 0 32 32"><path d="M6 14h20v12H6z" fill="#e9c9a4"/><path d="M6 14h20v4H6z" fill="#4b2e2a"/><rect x="15" y="6" width="2" height="8" fill="#b5543c"/><circle cx="16" cy="5" r="2" fill="#f5c26b"/></svg>',
+ box:'<svg viewBox="0 0 32 32"><path d="M4 11l12-5 12 5-12 5z" fill="#e9c9a4"/><path d="M4 11v12l12 5V16z" fill="#c98a4b"/><path d="M28 11v12l-12 5V16z" fill="#4b2e2a"/><path d="M10 8.5l12 5" stroke="#2a9d8f" stroke-width="2"/></svg>',
+ tray:'<svg viewBox="0 0 32 32"><ellipse cx="16" cy="22" rx="13" ry="4" fill="#8a7d74"/><path d="M6 21a10 9 0 0 1 20 0z" fill="#2a9d8f"/><circle cx="16" cy="11" r="2" fill="#4b2e2a"/></svg>'
+};
+const nav=[['home','Home','<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'],['menu','Order','<path d="M5 5h14v3H5zM5 11h14v3H5zM5 17h9v3H5z"/>'],['cart','Cart','<path d="M3 4h3l2 11h11l2-8H7"/><circle cx="9" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/>'],['rewards','Rewards','<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>'],['more','Boxes','<path d="M3 8l9-4 9 4-9 4zM3 8v9l9 4V12M21 8v9l-9 4"/>']];
+const MENU=[
+ {id:'c1',cat:'Coffee',n:'Maazi Cappuccino',d:'Our house blend, cocoa dusted',p:650,i:'cup'},
+ {id:'c2',cat:'Coffee',n:'Iced Gur Latte',d:'Jaggery sweetened, cold milk',p:750,i:'ice'},
+ {id:'c3',cat:'Coffee',n:'Flat White',d:'Double shot, velvet milk',p:620,i:'cup'},
+ {id:'t1',cat:'Chai',n:'Doodh Patti',d:'Strong, milky, Karachi style',p:280,i:'chai'},
+ {id:'t2',cat:'Chai',n:'Kashmiri Chai',d:'Pink tea with pistachio',p:420,i:'chai'},
+ {id:'f1',cat:'Bites',n:'Bun Kebab',d:'Old-city classic, chutney and egg',p:450,i:'bun'},
+ {id:'f2',cat:'Bites',n:'Chicken Patties',d:'Flaky bakery puff, two pieces',p:260,i:'cake'},
+ {id:'f3',cat:'Bites',n:'Coconut Macaroons',d:'Box of six, baked daily',p:520,i:'cake'}];
+const PAY=[['jc','JazzCash','Mobile wallet','#b5543c','JC'],['ep','Easypaisa','Mobile wallet','#2a9d8f','EP'],['ra','Raast','Instant bank transfer','#4b2e2a','RA'],['cd','Card','Visa or Mastercard, 3-D Secure','#8a7d74','CD'],['ca','Cash at counter','Pickup and dine-in only','#c98a4b','Rs']];
+const TIERS=[['Chai Regular',0],['Bun Kebab Buddy',1500],['Purana Dost',4000]];
+let S={v:'home',cat:'Coffee',mode:'Pickup',cart:{},pay:'jc',pts:1180,order:null};
+try{const s=JSON.parse(localStorage.getItem('mazi-proto')||'null');if(s&&s.cart)S={...S,...s,v:'home',order:null}}catch(e){}
+const save=()=>{try{localStorage.setItem('mazi-proto',JSON.stringify({cart:S.cart,pts:S.pts,pay:S.pay,mode:S.mode}))}catch(e){}};
+const rs=n=>'Rs '+n.toLocaleString('en-PK');
+const count=()=>Object.values(S.cart).reduce((a,b)=>a+b,0);
+const sub=()=>Object.entries(S.cart).reduce((a,[k,q])=>a+MENU.find(m=>m.id==k).p*q,0);
+const fee=()=>S.mode=='Delivery'?150:0;
+const tier=()=>{let t=0;TIERS.forEach((x,i)=>{if(S.pts>=x[1])t=i});return t};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),1800)}
+function go(v){S.v=v;render();$('#view').scrollTop=0}
+function head(){return `<div class="top"><div class="logo">Mazi<small>Café · North Nazimabad</small></div><div class="pts">${S.pts.toLocaleString()} pts</div></div>`}
+function qtyCtl(id){const q=S.cart[id]||0;return q?`<div class="qty"><button data-dec="${id}" aria-label="Remove one">−</button><b>${q}</b><button data-inc="${id}" aria-label="Add one">+</button></div>`:`<button class="add" data-inc="${id}" aria-label="Add">+</button>`}
+const V={
+home:()=>`${head()}
+ <div class="hero"><h2>Salaam! Your usual?</h2><p>Order ahead, skip the queue, and come back to the past.</p>
+ <button class="btn" data-go="menu">Start an order</button>
+ <svg viewBox="0 0 140 140"><circle cx="80" cy="80" r="60" fill="#2a9d8f" opacity=".25"/><path d="M40 70h60v34a20 20 0 0 1-20 20H60a20 20 0 0 1-20-20z" fill="#f5efe6"/><path d="M100 76h8a10 10 0 0 1 0 20h-8" stroke="#f5efe6" stroke-width="6" fill="none"/><path d="M58 40c-5 8 5 12 0 20M76 40c-5 8 5 12 0 20" stroke="#e9dccb" stroke-width="5" fill="none" stroke-linecap="round"/></svg></div>
+ <div class="mode">${['Pickup','Dine-in','Delivery'].map(m=>`<button data-mode="${m}" class="${S.mode==m?'on':''}">${m}</button>`).join('')}</div>
+ <h3>Back in stock this week</h3>
+ ${MENU.filter(m=>['c2','f1'].includes(m.id)).map(it=>`<div class="item"><div class="ico">${ic[it.i]}</div><div class="t"><b>${it.n}</b><span class="muted">${it.d}</span><div class="price">${rs(it.p)}</div></div>${qtyCtl(it.id)}</div>`).join('')}
+ <h3>New ways to Mazi</h3>
+ <div class="box" data-go="more"><div class="ico">${ic.box}</div><div><b>Coffee and bakery boxes</b><span class="muted">Send a box of the past to someone in Karachi.</span></div></div>
+ <div class="box" data-go="rewards"><div class="ico">${ic.tray}</div><div><b>Maazi Rewards</b><span class="muted">${TIERS[tier()][0]} · ${TIERS[tier()+1]?(TIERS[tier()+1][1]-S.pts)+' pts to '+TIERS[tier()+1][0]:'top tier reached'}</span></div></div>`,
+menu:()=>`${head()}<h2>Order ahead</h2><p class="muted">${S.mode} · ready in about 12 minutes</p>
+ <div class="cats">${['Coffee','Chai','Bites'].map(c=>`<button data-cat="${c}" class="${S.cat==c?'on':''}">${c}</button>`).join('')}</div>
+ ${MENU.filter(m=>m.cat==S.cat).map(it=>`<div class="item"><div class="ico">${ic[it.i]}</div><div class="t"><b>${it.n}</b><span class="muted">${it.d}</span><div class="price">${rs(it.p)}</div></div>${qtyCtl(it.id)}</div>`).join('')}
+ <p class="muted" style="margin-top:10px">Sample menu and prices for the prototype.</p>
+ ${count()?`<div class="bar"><span>${count()} item${count()>1?'s':''} · ${rs(sub())}</span><button class="btn" data-go="cart">View cart</button></div>`:''}`,
+cart:()=>{if(!count())return `${head()}<h2>Your cart</h2><div class="card" style="text-align:center"><p class="muted">Nothing here yet. A doodh patti is always a good start.</p><button class="btn" data-go="menu">Browse the menu</button></div>`;
+ const pts=Math.round(sub()/10);
+ return `${head()}<h2>Your cart</h2>
+ <div class="mode">${['Pickup','Dine-in','Delivery'].map(m=>`<button data-mode="${m}" class="${S.mode==m?'on':''}">${m}</button>`).join('')}</div>
+ <div class="card">${Object.entries(S.cart).map(([k,q])=>{const it=MENU.find(m=>m.id==k);return `<div class="row" style="align-items:center"><span>${it.n}</span>${qtyCtl(k)}</div>`}).join('')}
+ <div class="row" style="margin-top:8px"><span>Subtotal</span><span>${rs(sub())}</span></div>
+ ${fee()?`<div class="row"><span>Delivery (Mazi rider)</span><span>${rs(fee())}</span></div>`:''}
+ <div class="row tot"><span>Total</span><span>${rs(sub()+fee())}</span></div>
+ <div class="row" style="color:var(--te)"><span>You'll earn</span><span>${pts} pts</span></div></div>
+ <h3>Pay with</h3>
+ ${PAY.filter(p=>!(p[0]=='ca'&&S.mode=='Delivery')).map(p=>`<button class="pay ${S.pay==p[0]?'on':''}" data-pay="${p[0]}"><i style="background:${p[3]}">${p[4]}</i><span>${p[1]}<small>${p[2]}</small></span></button>`).join('')}
+ <p class="muted" style="margin-top:8px">Payments go through a PCI DSS-compliant gateway. In this prototype nothing is charged.</p>
+ <button class="btn w" style="margin-top:10px" id="place">Place order · ${rs(sub()+fee())}</button>`},
+ready:()=>{const o=S.order;return `${head()}<div class="ready"><h2>Order placed</h2>
+ <svg class="ring" viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" stroke="#e9dccb"/><circle id="arc" cx="75" cy="75" r="62" stroke="#2a9d8f" stroke-linecap="round" stroke-dasharray="390" stroke-dashoffset="390" transform="rotate(-90 75 75)" style="transition:stroke-dashoffset 1.2s"/><text x="75" y="70" text-anchor="middle" font-family="DM Serif Display" font-size="30" fill="#4b2e2a">12</text><text x="75" y="94" text-anchor="middle" font-size="13" fill="#8a7d74">minutes</text></svg>
+ <div class="ticket"><span class="muted">${o.mode} order</span><br><b>#${o.no}</b><br><span class="muted">Paid with ${o.pay} · +${o.pts} pts</span></div>
+ <p class="muted">${o.mode=='Delivery'?'A Mazi rider will bring it to your door.':'Walk straight to the pickup shelf. No queue.'}</p>
+ <button class="btn w" id="switch">Switch off while you wait</button>
+ <button class="btn ghost w" style="margin-top:8px" data-go="home">Back to home</button></div>`},
+rewards:()=>{const t=tier(),nx=TIERS[t+1],pr=nx?Math.round((S.pts-TIERS[t][1])/(nx[1]-TIERS[t][1])*100):100;
+ return `${head()}<div class="tier"><span style="font-size:13px;opacity:.85">Maazi Rewards</span><h2>${TIERS[t][0]}</h2>
+ <span style="font-size:13px">${S.pts.toLocaleString()} points</span><div class="track"><div style="width:${pr}%"></div></div>
+ <span style="font-size:12px;opacity:.9">${nx?(nx[1]-S.pts)+' points to '+nx[0]:'You are a Purana Dost. Welcome home.'}</span></div>
+ <div class="tiers">${TIERS.map((x,i)=>`<div class="${i==t?'on':''}">${x[0]}<br>${x[1].toLocaleString()}+ pts</div>`).join('')}</div>
+ <div class="card"><div class="perk"><b>1 pt</b>for every Rs 10 spent, on every channel</div>
+ <div class="perk"><b>Free</b>coffee on your first app order</div>
+ <div class="perk"><b>2×</b>points on Ramadan nights and sehri delivery</div>
+ <div class="perk"><b>Gift</b>a free coffee to a friend at Bun Kebab Buddy</div></div>
+ <div class="ref"><span>Campus Ambassador code<br><code>MAAZI-NN24</code></span><button class="btn" id="copy">Copy</button></div>
+ <p class="muted" style="margin-top:8px">A friend who downloads the app with your code gets a free coffee, and so do you.</p>`},
+more:()=>`${head()}<h2>Boxes and catering</h2><p class="muted">New revenue streams beyond the café.</p>
+ <div class="box"><div class="ico">${ic.box}</div><div><b>Box of the Past</b><span class="muted">Coffee beans, macaroons and a handwritten note. Delivered in Karachi.</span><div class="price">${rs(3200)}</div></div></div>
+ <div class="box"><div class="ico">${ic.cup}</div><div><b>Monthly coffee subscription</b><span class="muted">250 g of the house blend each month, ground your way.</span><div class="price">${rs(2400)} / month</div></div></div>
+ <h3>Office catering (B2B)</h3>
+ <form class="form card" id="b2b"><label for="co">Company</label><input id="co" required placeholder="Company name">
+ <label for="ppl">People</label><select id="ppl"><option>10 to 20</option><option>20 to 50</option><option>50+</option></select>
+ <label for="dt">Date</label><input id="dt" type="date" required>
+ <button class="btn w" style="margin-top:12px">Request a quote</button></form>`
+};
+function render(){
+ $('#view').innerHTML=V[S.v]();
+ const tab=S.v=='ready'?'cart':S.v;
+ $('#nav').innerHTML=nav.map(([k,l,p])=>`<button data-go="${k}" class="${tab==k?'on':''}" aria-label="${l}"><svg viewBox="0 0 24 24" fill="${k=='cart'||k=='more'?'none':'currentColor'}" stroke="${k=='cart'||k=='more'?'currentColor':'none'}" stroke-width="1.8">${p}</svg>${l}${k=='cart'&&count()?`<span class="cnt">${count()}</span>`:''}</button>`).join('');
+ if(S.v=='ready')setTimeout(()=>{const a=$('#arc');if(a)a.style.strokeDashoffset='120'},60);
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-go],[data-inc],[data-dec],[data-mode],[data-cat],[data-pay],#place,#switch,#copy,#offBtn');if(!b)return;
+ const d=b.dataset;
+ if(d.go)return go(d.go);
+ if(d.inc){S.cart[d.inc]=(S.cart[d.inc]||0)+1;save();render();return toast('Added to cart')}
+ if(d.dec){S.cart[d.dec]--;if(S.cart[d.dec]<=0)delete S.cart[d.dec];save();return render()}
+ if(d.mode){S.mode=d.mode;if(S.mode=='Delivery'&&S.pay=='ca')S.pay='jc';save();return render()}
+ if(d.cat){S.cat=d.cat;return render()}
+ if(d.pay){S.pay=d.pay;save();return render()}
+ if(b.id=='place'){const pts=Math.round(sub()/10);S.order={no:Math.floor(1000+Math.random()*9000),mode:S.mode,pay:PAY.find(p=>p[0]==S.pay)[1],pts};S.pts+=pts;S.cart={};save();return go('ready')}
+ if(b.id=='switch'){$('#off').classList.add('show');return}
+ if(b.id=='offBtn'){$('#off').classList.remove('show');return toast('Welcome back. Your order is nearly ready.')}
+ if(b.id=='copy'){try{navigator.clipboard.writeText('MAAZI-NN24').then(()=>toast('Code copied'),()=>toast('Code: MAAZI-NN24'))}catch(err){toast('Code: MAAZI-NN24')}}
+});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id=='b2b'){e.target.reset();toast('Quote request sent (prototype only)')}});
+render();
+}
+</script>
+</body>
+</html>
